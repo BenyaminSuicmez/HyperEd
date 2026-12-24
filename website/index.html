@@ -27,6 +27,8 @@ html.xmas .xm-pill::before{content:"";width:18px;height:18px;flex:none;backgroun
 #xm-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 html.xmas .xm-c{position:relative}
 .xm-cap{position:absolute;left:0;pointer-events:none;z-index:2;overflow:visible;filter:drop-shadow(0 1px 1px rgba(20,40,70,.22))}
+#xm-sled{position:fixed;left:0;top:0;width:190px;pointer-events:none;z-index:15;will-change:transform;overflow:visible}
+#xm-sled .k{stroke:rgba(255,255,255,.55);stroke-width:.8;paint-order:stroke}
 #xm-drift{position:absolute;left:0;bottom:0;width:100%;height:120px;pointer-events:none;z-index:1}
 html.xmas .hero .in{z-index:2}
 html.xmas .logo{position:relative}
@@ -34,6 +36,24 @@ html.xmas .logo{position:relative}
 html.xmas .xm-gift{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-weight:500;font-size:17px;color:#fff}
 html.xmas .xm-gift::before{content:"";width:22px;height:22px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='9' width='18' height='12' rx='3' fill='%23ff3b30'/%3E%3Crect x='10.5' y='9' width='3' height='12' fill='%23fff'/%3E%3Cpath d='M12 9C10 5 6 4.5 6 7s3 2 6 2zm0 0c2-4 6-4.5 6-2s-3 2-6 2z' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E")}
 nav svg.xm-hat{position:absolute;left:-7px;top:-15px;width:27px;height:auto;transform:rotate(-17deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+
+/* Halloween: 24.10.–1.11. */
+html.hween .xm-pill{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:8px 16px 8px 12px;border-radius:99px;background:rgba(255,149,0,.13);color:#b45f00;font-weight:600;font-size:15px}
+html.hween .xm-pill::before{content:"";width:18px;height:18px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6.5c-1.2-.9-3-1.2-4.6-.6C4.6 7 3 9.7 3 13s1.8 6.4 5 7c1.5.3 2.8 0 4-.6 1.2.6 2.5.9 4 .6 3.2-.6 5-3.7 5-7s-1.6-6-4.4-7.1c-1.6-.6-3.4-.3-4.6.6z' fill='%23ff9500'/%3E%3Cpath d='M12 7c0-2 .6-3.4 2.2-4.2' stroke='%2334c759' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M12 7.5v12' stroke='%23c76a00' stroke-width='1.2' opacity='.5'/%3E%3C/svg%3E")}
+html.hween .xm-gift{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-weight:500;font-size:17px;color:#fff}
+html.hween .xm-gift::before{content:"";width:24px;height:22px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Cpath d='M8 12 2 7.5v9zM18 12l6-4.5v9z' fill='%23ffb340'/%3E%3Ccircle cx='13' cy='12' r='6' fill='%23ff9500'/%3E%3Cpath d='M10 10.5a3 3 0 0 1 5 0' stroke='%23fff' stroke-width='1.4' fill='none' stroke-linecap='round' opacity='.9'/%3E%3C/svg%3E")}
+html.hween .logo{position:relative}
+nav svg.hw-hat{position:absolute;left:-7px;top:-21px;width:33px;height:auto;transform:rotate(-12deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+html.hween .fok .side .box{position:relative}
+.hw-web{position:absolute;top:12px;right:12px;width:84px;height:84px;pointer-events:none;border-top-right-radius:22px;overflow:hidden}
+.hw-spider{position:absolute;top:0;right:9%;width:40px;z-index:3;cursor:pointer;touch-action:none}
+.hw-spider i{position:absolute;left:50%;width:1px;background:rgba(10,10,10,.35);transform:translateX(-.5px)}
+.hw-spider svg{display:block;width:40px;height:40px}
+@media (max-width:700px){.hw-spider{right:5%}}
+#hw-bats{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+#hw-bats svg{position:absolute;left:0;top:0;width:44px;overflow:visible}
+#hw-bats .w{transform-origin:22px 12px;animation:hwflap .26s ease-in-out infinite alternate}
+@keyframes hwflap{to{transform:scaleY(.25)}}
 </style>
 </head>
 <body>
@@ -340,16 +360,27 @@ drawDrift();
 if(still)return;
 /* Schippen */
 const SH="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M27 3l6 6' stroke='%230a0a0a' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M30 6L15 21' stroke='%230a0a0a' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M15.5 15.5l5 5-9.5 9.5c-2 2-5.5 2.5-8 2.5 0-2.5.5-6 2.5-8z' fill='%23d62d24' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E\") 4 32,pointer";
-let lx=null,inZone=false;
+let lx=null,inZone=false,dug=0,sled=null,TR=[];
 hero.addEventListener('pointermove',ev=>{const r=hero.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top,i=Math.max(0,Math.min(hs.length-1,Math.round(px/CW)));
 const z=py>r.height-hs[i]-16&&!ev.target.closest('a,button,.stage');if(z!==inZone){inZone=z;hero.style.cursor=z?SH:''}
 const mv=lx===null?0:px-lx;lx=px;if(!z||Math.abs(mv)<1.5)return;const dir=Math.sign(mv),take=Math.min(hs[i]-7,1+Math.abs(mv)*.14);if(take<.3)return;
-bump(px,-take,26);const n=Math.min(12,Math.round(take*2.6));for(let k=0;k<n;k++){const cl=Math.random()<.25;P.push({x:px+(Math.random()-.5)*18,y:DH-hs[i]-2,vx:dir*(1.2+Math.random()*(cl?3:4.5))+(Math.random()-.5),vy:-(2+Math.random()*(cl?3.2:4.2)),r:cl?2.4+Math.random()*2.2:.8+Math.random()*1.4,a:1,keep:cl})};kick()});
+bump(px,-take,26);dug+=take;if(dug>160&&!sled)sleigh();const n=Math.min(12,Math.round(take*2.6));for(let k=0;k<n;k++){const cl=Math.random()<.25;P.push({x:px+(Math.random()-.5)*18,y:DH-hs[i]-2,vx:dir*(1.2+Math.random()*(cl?3:4.5))+(Math.random()-.5),vy:-(2+Math.random()*(cl?3.2:4.2)),r:cl?2.4+Math.random()*2.2:.8+Math.random()*1.4,a:1,keep:cl})};kick()});
 hero.addEventListener('pointerleave',()=>{lx=null;inZone=false;hero.style.cursor=''});
 let pr=false;function kick(){if(!pr){pr=true;requestAnimationFrame(ploop)}}
 function ploop(){for(const q of P){q.vy+=q.keep?.3:.16;q.vx*=q.keep?.995:.97;q.x+=q.vx;q.y+=q.vy;if(!q.keep)q.a-=.022;const i=Math.round(q.x/CW);
 if(i<0||i>=hs.length||q.a<=0){q.a=0;continue}if(q.vy>0&&q.y>=DH-hs[i]){bump(q.x,q.r*.7,16);q.a=0}}
 settle();P=P.filter(q=>q.a>0);drawDrift();dirty=false;if(P.length)requestAnimationFrame(ploop);else pr=false}
+/* Easter Egg: Wer genug Schnee schippt, sieht den Schlitten */
+function sleigh(){const s=document.createElementNS(NS,'svg');s.id='xm-sled';s.setAttribute('viewBox','0 0 170 56');s.setAttribute('aria-hidden','true');
+const deer=(x,nose)=>`<g class="k" transform="translate(${x} 0)" fill="#1c1c1e"><ellipse cx="19" cy="27" rx="11" ry="5"/><path d="M11 25 7 17 2 16.5 1 14.5 6.5 13.5 10 16l3.5 8z"/><path d="M6.5 14 4.5 7M5.2 10 2 9M8 14l1.6-6.5M8.9 10.5l3-1.5" stroke="#1c1c1e" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M12 30 6 35M14 30.5 10.5 37M26 30l6.5 3.5M28 28.5l7 1.5" stroke="#1c1c1e" stroke-width="2" stroke-linecap="round"/>${nose?'<circle cx="1.4" cy="15.4" r="1.9" fill="#ff3b30"/>':''}</g>`;
+s.innerHTML=deer(0,1)+deer(38,0)+`<path d="M9 19C30 26 60 24 98 30M47 20c18 6 32 7 51 10" stroke="#8e8e93" stroke-width=".9" fill="none"/>
+<path d="M128 30c0-8 4-12 10-12s9 4 9 12z" fill="#ff3b30"/><circle cx="140" cy="14.5" r="4.6" fill="#ffd6b8"/><path d="M135.4 14.6c.6 6.4 8.6 6.8 9.2 0-3 1.4-6.2 1.4-9.2 0z" fill="#fff"/><path d="M135.4 12.8C136 8 142.6 7.4 144.6 11.6L153 14z" fill="#ff3b30"/><path d="M135.6 12.9 144.7 11.7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="153.2" cy="14.2" r="1.9" fill="#fff"/><ellipse class="k" cx="160" cy="24" rx="8" ry="7" fill="#1c1c1e"/>
+<path d="M100 26h58c4 0 6 3 6 7v4H106c-4 0-6-4-6-11z" fill="#ff3b30"/><path d="M100 26h58" stroke="#fff" stroke-width="1.6"/>
+<path d="M96 45h64c5 0 7-3 7-6M110 37v8M150 37v8" stroke="#8e8e93" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+document.body.appendChild(s);const t0=performance.now(),W=innerWidth,H=innerHeight,sc=W<700?.7:1,y0=W<700?92:110,dur=W<700?5200:7200;sled=s;
+(function f(t){const p=(t-t0)/dur;if(p>=1){s.remove();return}const x=W+30-p*(W+260),y=y0+Math.sin(p*Math.PI)*-30+Math.sin(t*.006)*3,
+a=Math.cos(p*Math.PI)*-4;s.style.transform=`translate(${x}px,${y}px) rotate(${a}deg) scale(${sc})`;
+if(Math.random()<.85)TR.push({x:x+160*sc*190/170,y:y+44*sc*190/170,vx:.4+Math.random()*.6,vy:.2+Math.random()*.5,a:1,g:Math.random()<.45});requestAnimationFrame(f)})(t0)}
 /* Flocken: drei Tiefenebenen, weiche Sprites, wechselnder Wind */
 const c=document.getElementById('xm-snow'),x=c.getContext('2d');c.hidden=false;let W,H,sdpr,F=[],last=0,run=true;
 const spr=document.createElement('canvas');spr.width=spr.height=64;{const g=spr.getContext('2d');
@@ -365,8 +396,49 @@ for(const f of F){f.y+=f.v*dt;f.s+=f.f*dt;f.x+=(Math.sin(f.s)*f.w*.6+wind*(.4+f.
 if(f.z>.45&&hv&&f.x>hr.left&&f.x<hr.right){const i=Math.round((f.x-hr.left)/CW);if(i>=0&&i<hs.length&&f.y>=hr.bottom-hs[i]&&f.y<hr.bottom+4){bump(f.x-hr.left,f.r*1.3,10);Object.assign(f,mk(-8));continue}}
 if(f.y>H+8)Object.assign(f,mk(-8));if(f.x<-10)f.x+=W+20;else if(f.x>W+10)f.x-=W+20;
 const d=f.r*3.2;x.globalAlpha=f.a;x.drawImage(spr,f.x-d/2,f.y-d/2,d,d)}
+for(const q of TR){q.x+=q.vx*dt;q.y+=q.vy*dt;q.a-=.018*dt;if(q.a>0){x.globalAlpha=q.a;x.fillStyle=q.g?'#ffd60a':'#fff';x.beginPath();x.arc(q.x,q.y,q.g?1.6:1.2,0,6.283);x.fill()}}TR=TR.filter(q=>q.a>0);
 x.globalAlpha=1;if(dirty&&!pr){settle();drawDrift();dirty=false}}
 requestAnimationFrame(tick)})();
+</script>
+<script>
+(()=>{const d=new Date(),mo=d.getMonth(),day=d.getDate();if(!((mo===9&&day>=24)||(mo===10&&day<=1)))return;
+const R=document.documentElement;R.classList.add('hween');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s);
+/* Texte */
+const TX=['Happy Halloween. Keine Angst vor der Klausur.','Happy Halloween. Nothing scary about finals.'],
+GX=['Keine Tricks, nur Treats: kostenlos und ohne Konto.','No tricks, just treats: free, no account needed.'],
+pill=$('.xm-pill'),gift=$('.xm-gift'),txt=()=>{const e=R.lang==='en'?1:0;if(pill)pill.textContent=TX[e];if(gift)gift.textContent=GX[e]};
+txt();new MutationObserver(txt).observe(R,{attributes:true,attributeFilter:['lang']});
+/* Hexenhut am Logo */
+const lg=$('.logo');if(lg)lg.insertAdjacentHTML('beforeend','<svg class="hw-hat" viewBox="0 0 40 34" aria-hidden="true"><path d="M13 25 19 6c1-3 4-5 8-5-2 2-3 4-3 7l3 17z" fill="#af52de"/><path d="M14.3 21h13.9l.8 4H13z" fill="#ff9500"/><ellipse cx="20" cy="26.5" rx="18" ry="4" fill="#af52de"/><ellipse cx="20" cy="25.6" rx="12" ry="1.6" fill="#8a3fb0"/></svg>');
+/* Spinnennetz in den Fokus-Karten */
+const web=(()=>{const S=84,N=6,A=[];for(let i=0;i<N;i++)A.push(Math.PI/2+(Math.PI/2)*i/(N-1));
+const pt=(a,r)=>[(S+Math.cos(a)*r).toFixed(1),(-Math.sin(a)*r*-1).toFixed(1)];let d='';
+for(const a of A){const[x,y]=pt(a,S*1.05);d+=`M${S} 0L${x} ${y}`}
+for(const r of [16,30,45,61,78])for(let i=0;i<N-1;i++){const[x0,y0]=pt(A[i],r),[x1,y1]=pt(A[i+1],r),m=(A[i]+A[i+1])/2,[cx,cy]=pt(m,r*.86);d+=`M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}`}
+return `<svg class="hw-web" viewBox="0 0 ${S} ${S}" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width=".8"/></svg>`})();
+document.querySelectorAll('.fok .side .box').forEach(b=>b.insertAdjacentHTML('beforeend',web));
+/* Spinne im Hero */
+const hero=$('.hero'),sp=document.createElement('div');sp.className='hw-spider';sp.setAttribute('aria-hidden','true');
+sp.innerHTML='<i></i><svg viewBox="0 0 40 40"><g stroke="#1c1c1e" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M15 18 6 12 3 17M15 21H4l-2 4M16 24l-8 5-1 5M17 26l-5 8"/><path d="M25 18l9-6 3 5M25 21h11l2 4M24 24l8 5 1 5M23 26l5 8"/></g><ellipse cx="20" cy="17" rx="5" ry="4.5" fill="#1c1c1e"/><ellipse cx="20" cy="25" rx="6.5" ry="7" fill="#1c1c1e"/><circle cx="18" cy="16.5" r="1.3" fill="#fff"/><circle cx="22" cy="16.5" r="1.3" fill="#fff"/></svg>';
+hero.appendChild(sp);const th=sp.firstChild;let L=still?200:-40,tgt=200,v=0,ang=0,av=0,up=0;
+const place=()=>{sp.style.transform=`translateY(${L}px) rotate(${ang}deg)`;sp.style.transformOrigin=`50% ${-L}px`;th.style.height=Math.max(0,L+12)+'px';th.style.top=-L+'px'};
+const scare=()=>{tgt=40;up=performance.now();av+=(Math.random()-.5)*2};
+place();if(still)return;
+sp.addEventListener('pointerenter',scare);sp.addEventListener('pointerdown',scare);
+let lt=0;function step(t){requestAnimationFrame(step);if(document.hidden)return;const r=hero.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+const dt=lt?Math.min(2,(t-lt)/16.7):1;lt=t;if(tgt<100&&t-up>1800)tgt=200;
+const goal=tgt+(tgt>100?Math.sin(t*.0012)*10:0),k=tgt<100?.02:.006;v+=(goal-L)*k*dt;v*=Math.pow(tgt<100?.8:.9,dt);L+=v*dt;
+av+=(-ang*.02+Math.sin(t*.0007)*.004)*dt;av*=Math.pow(.97,dt);ang+=av*dt;place()}
+requestAnimationFrame(step);
+/* Fledermäuse */
+const box=document.createElement('div');box.id='hw-bats';box.setAttribute('aria-hidden','true');document.body.appendChild(box);
+const bat='<svg viewBox="0 0 44 24"><g class="w"><path d="M22 10C18 4 10 2 2 5c3 1 4 3 4 5 2-1 4-1 5 1 1-1 4-1 5 1 1-2 3-3 6-2zM22 10c4-6 12-8 20-5-3 1-4 3-4 5-2-1-4-1-5 1-1-1-4-1-5 1-1-2-3-3-6-2z" fill="#1c1c1e" stroke="rgba(255,255,255,.35)" stroke-width=".7"/></g><ellipse cx="22" cy="12" rx="3" ry="4" fill="#1c1c1e" stroke="rgba(255,255,255,.35)" stroke-width=".7"/></svg>';
+let live=0;function fly(){if(document.hidden||live>=2)return;live++;const el=document.createElement('div');el.innerHTML=bat;const s=el.firstChild;box.appendChild(s);
+const W=innerWidth,H=innerHeight,ltr=Math.random()<.5,y0=H*(.12+Math.random()*.4),sc=.7+Math.random()*.6,dur=5200+Math.random()*3500,t0=performance.now(),ph=Math.random()*6;
+s.style.width=44*sc+'px';(function f(t){const p=(t-t0)/dur;if(p>=1){s.remove();live--;return}const x=ltr?-60+p*(W+120):W+60-p*(W+120),y=y0+Math.sin(p*9+ph)*28-p*60;
+s.style.transform=`translate(${x}px,${y}px) scaleX(${ltr?1:-1})`;requestAnimationFrame(f)})(t0)}
+setTimeout(fly,1800);setInterval(()=>{if(Math.random()<.6)fly()},7000)})();
 </script>
 </body>
 </html>
