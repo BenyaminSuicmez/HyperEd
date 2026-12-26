@@ -35,7 +35,7 @@ html.xmas .logo{position:relative}
 .xm-gift{display:none}
 html.xmas .xm-gift{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-weight:500;font-size:17px;color:#fff}
 html.xmas .xm-gift::before{content:"";width:22px;height:22px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='9' width='18' height='12' rx='3' fill='%23ff3b30'/%3E%3Crect x='10.5' y='9' width='3' height='12' fill='%23fff'/%3E%3Cpath d='M12 9C10 5 6 4.5 6 7s3 2 6 2zm0 0c2-4 6-4.5 6-2s-3 2-6 2z' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E")}
-nav svg.xm-hat{position:absolute;left:-7px;top:-15px;width:27px;height:auto;transform:rotate(-17deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+nav svg.xm-hat{position:absolute;left:-10px;top:-17px;width:27px;height:auto;transform:rotate(-17deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 
 /* Halloween: 24.10.–1.11. */
 html.hween .xm-pill{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:8px 16px 8px 12px;border-radius:99px;background:rgba(255,149,0,.13);color:#b45f00;font-weight:600;font-size:15px}
@@ -43,7 +43,7 @@ html.hween .xm-pill::before{content:"";width:18px;height:18px;flex:none;backgrou
 html.hween .xm-gift{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-weight:500;font-size:17px;color:#fff}
 html.hween .xm-gift::before{content:"";width:24px;height:22px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Cpath d='M8 12 2 7.5v9zM18 12l6-4.5v9z' fill='%23ffb340'/%3E%3Ccircle cx='13' cy='12' r='6' fill='%23ff9500'/%3E%3Cpath d='M10 10.5a3 3 0 0 1 5 0' stroke='%23fff' stroke-width='1.4' fill='none' stroke-linecap='round' opacity='.9'/%3E%3C/svg%3E")}
 html.hween .logo{position:relative}
-nav svg.hw-hat{position:absolute;left:-7px;top:-21px;width:33px;height:auto;transform:rotate(-12deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+nav svg.hw-hat{position:absolute;left:-10px;top:-23px;width:33px;height:auto;transform:rotate(-12deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
 html.hween .fok .side .box{position:relative}
 .hw-web{position:absolute;top:12px;right:12px;width:84px;height:84px;pointer-events:none;border-top-right-radius:22px;overflow:hidden}
 .hw-spider{position:absolute;top:0;right:9%;width:40px;z-index:3;cursor:pointer;touch-action:none}
@@ -61,7 +61,8 @@ html.hween .fok .side .box{position:relative}
 header{position:sticky;top:12px;z-index:20;padding:0 max(3vw,12px);height:0}
 nav{max-width:1080px;margin:auto;height:60px;display:flex;align-items:center;gap:4px;padding:0 8px 0 20px;border-radius:99px;background:var(--ink);color:#fff}
 nav a{text-decoration:none;padding:10px 14px;border-radius:99px;font-size:15px;font-weight:500}nav a:hover{background:#2c2c2e}
-nav .logo{display:flex;align-items:center;gap:10px;padding:0;margin-right:14px;font:600 19px ID,sans-serif;letter-spacing:-.02em}nav .logo:hover{background:none}nav svg{width:24px}
+nav .logo{display:flex;align-items:center;gap:0;padding:0;margin-right:14px;font:700 20px ID,sans-serif;letter-spacing:-.045em}
+nav .logo em{font-style:normal;color:#6e6e73}nav .logo:hover{background:none}nav svg{width:24px}
 nav .go{background:#fff;color:var(--ink);padding:11px 20px}nav .go:hover{background:#e4e4e8}
 .sw{display:flex;padding:4px;border-radius:99px;background:#2c2c2e;margin-right:auto}.sw button{min-height:38px;padding:0 15px;border:0;border-radius:99px;background:none;color:#b8b8be;font-size:15px;font-weight:600;white-space:nowrap}.sw button[aria-pressed=true]{background:#fff;color:var(--ink)}
 @media(max-width:860px){nav a:not(.logo):not(.go){display:none}}@media(max-width:480px){nav{padding-left:16px}nav .logo span{display:none}.sw button{padding:0 11px}nav .go{padding:11px 15px}}
@@ -81,7 +82,7 @@ h1{font-size:clamp(44px,8.4vw,104px);letter-spacing:-.045em;line-height:.98}
 @media(max-width:760px){.chip{padding:10px 12px;font-size:13px;gap:9px}.chip b{font-size:14px}.chip i{width:30px;height:30px;border-radius:9px}.c1{left:-6px;bottom:-34px}.c2{right:-6px;top:-22px}}
 .note{display:inline-block;font-size:14px;color:#3c3c42;margin-top:32px;background:#fff;padding:8px 18px;border-radius:99px}@media(max-width:760px){.note{margin-top:56px;font-size:13px;padding:8px 14px}}
 </style>
-<header><nav aria-label="Hauptmenü"><a class="logo" href="#top"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 6a18 18 0 1 1-18 18" fill="none" stroke="currentColor" stroke-width="5"/><path d="M3.5 3.5h9v9h-9z"/></svg><span>HyperEd</span></a><div class="sw" role="group" aria-label="Abitur or high school"><button data-app="abi" lang="de">Abitur</button><button data-app="gpa" lang="en">High School</button></div><a href="#app" data-en="The app">Die App</a><a href="#fokus" data-en="Focus">Fokus</a><a href="#fragen" data-en="FAQ">Fragen</a><a class="go" href="#download">Download</a></nav></header>
+<header><nav aria-label="Hauptmenü"><a class="logo" href="#top" aria-label="HyperEd">Hyper<em>Ed</em></a><div class="sw" role="group" aria-label="Abitur or high school"><button data-app="abi" lang="de">Abitur</button><button data-app="gpa" lang="en">High School</button></div><a href="#app" data-en="The app">Die App</a><a href="#fokus" data-en="Focus">Fokus</a><a href="#fragen" data-en="FAQ">Fragen</a><a class="go" href="#download">Download</a></nav></header>
 <main id="site">
 <section class="hero" id="top"><canvas id="tiles" aria-hidden="true"></canvas><div class="in">
 <div id="say"><p class="xm-pill"></p><h1 data-en="See what your studying adds up to.">Lernen, das man sehen kann.</h1><p class="lead" data-en="HyperGPA updates your GPA with every grade you enter and shows you, day by day, what you did to earn it.">HyperAbi rechnet dein Abitur mit jeder Note neu und zeigt dir jeden Tag, was du dafür getan hast.</p>
